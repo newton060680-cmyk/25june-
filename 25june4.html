@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Six Months With You</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* === 1. BASE STYLES & BACKGROUND === */
+        body {
+            background-color: #fdfbf6; /* Warm cream background */
+            color: #4a3e3d; /* Soft charcoal brown for readability */
+            font-family: 'Lora', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+            /* Allow scattered decorations to overflow safely into the background view */
+            overflow-x: hidden; 
+        }
+
+        /* === 2. THE LETTER CARD === */
+        .letter-container {
+            max-width: 560px;
+            width: 100%;
+            background-color: #ffffff; /* Pure white paper contrast */
+            padding: 60px 45px;
+            border-radius: 12px;
+            box-shadow: 0 12px 45px rgba(141, 122, 114, 0.05);
+            position: relative; 
+            border: 1px solid rgba(216, 178, 161, 0.25);
+            box-sizing: border-box;
+            z-index: 5; /* Sits cleanly above background details */
+        }
+
+        /* === 3. TYPOGRAPHY === */
+        h1 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #8b4f4f; /* Elegant warm burgundy accent */
+            font-weight: 500;
+            margin-top: 10px;
+            margin-bottom: 3.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .letter-content {
+            font-size: 1.15rem;
+            line-height: 2.1;
+            min-height: 280px; 
+        }
+
+        /* === 4. TYPING EFFECT CURSOR === */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #d8b2a1;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* === 5. THE "ALL-AROUND" MINIMAL DECORATIONS === */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* --- Flower Stems & Branches --- */
+        .dec-corner-tl { top: -25px; left: -25px; width: 95px; height: 95px; opacity: 0.9; }
+        .dec-corner-br { bottom: -25px; right: -25px; width: 95px; height: 95px; opacity: 0.9; transform: rotate(180deg); }
+        .dec-corner-tr { top: -20px; right: -20px; width: 60px; height: 60px; opacity: 0.6; transform: scaleX(-1); }
+        .dec-corner-bl { bottom: -20px; left: -20px; width: 60px; height: 60px; opacity: 0.6; transform: scaleY(-1); }
+        
+        /* Side Branches floating just outside/on the borders */
+        .dec-side-left-mid  { left: -25px; top: 45%; width: 35px; height: 55px; opacity: 0.6; }
+        .dec-side-right-mid { right: -25px; top: 30%; width: 35px; height: 55px; opacity: 0.6; transform: scaleX(-1); }
+
+        /* --- Extensive, Faintly Scattered Stars & Hearts Framework --- */
+        /* Inside & right on the margins of the letter */
+        .star-t1 { top: 30px; left: 45%; width: 12px; fill: #cfb997; opacity: 0.6; }
+        .star-t2 { top: 40px; right: 40px; width: 14px; fill: #cfb997; opacity: 0.8; }
+        .star-m1 { top: 50%; left: 25px; width: 10px; fill: #e5c3b3; opacity: 0.5; }
+        .star-m2 { top: 60%; right: 25px; width: 11px; fill: #cfb997; opacity: 0.5; }
+        .star-b1 { bottom: 35px; left: 40px; width: 14px; fill: #cfb997; opacity: 0.8; }
+        .star-b2 { bottom: 40px; right: 45%; width: 9px; fill: #e5c3b3; opacity: 0.6; }
+        
+        .heart-t1 { top: 45px; left: 60px; width: 10px; fill: #e5c3b3; opacity: 0.6; }
+        .heart-b1 { bottom: 45px; right: 65px; width: 11px; fill: #e5c3b3; opacity: 0.7; }
+
+        /* Floating completely in the screen background layout context */
+        .bg-star-1 { top: 10%; left: 8%; width: 18px; fill: #cfb997; opacity: 0.35; }
+        .bg-star-2 { top: 20%; right: 10%; width: 15px; fill: #e5c3b3; opacity: 0.4; }
+        .bg-star-3 { bottom: 15%; left: 7%; width: 16px; fill: #cfb997; opacity: 0.35; }
+        .bg-star-4 { bottom: 25%; right: 8%; width: 20px; fill: #cfb997; opacity: 0.3; }
+        .bg-heart-1 { top: 70%; left: 12%; width: 12px; fill: #e5c3b3; opacity: 0.3; }
+        .bg-heart-2 { top: 40%; right: 11%; width: 14px; fill: #e5c3b3; opacity: 0.3; }
+
+        /* === 6. RESPONSIVE ADJUSTMENTS === */
+        @media (max-width: 768px) {
+            /* Hide the outermost background elements on smaller screens to prevent horizontal scroll bars */
+            .bg-star-1, .bg-star-2, .bg-star-3, .bg-star-4, .bg-heart-1, .bg-heart-2 {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .letter-container { padding: 45px 25px; }
+            .letter-content { font-size: 1.05rem; line-height: 2; }
+            h1 { margin-bottom: 2.5rem; font-size: 1.3rem; }
+            .dec-corner-tl { top: -15px; left: -15px; width: 75px; height: 75px; }
+            .dec-corner-br { bottom: -15px; right: -15px; width: 75px; height: 75px; }
+            .dec-corner-tr, .dec-corner-bl, .dec-side-left-mid, .dec-side-right-mid { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="decoration bg-star-1" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+    <svg class="decoration bg-star-2" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+    <svg class="decoration bg-star-3" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+    <svg class="decoration bg-star-4" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+    <svg class="decoration bg-heart-1" viewBox="0 0 24 24"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z" /></svg>
+    <svg class="decoration bg-heart-2" viewBox="0 0 24 24"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z" /></svg>
+
+
+    <div class="letter-container">
+        
+        <svg class="decoration dec-corner-tl" viewBox="0 0 100 100" fill="none" stroke="#d8b2a1" stroke-width="1.5" stroke-linecap="round">
+            <path d="M20,90 Q35,50 60,20" /><path d="M42,58 Q30,52 26,56" /><path d="M51,41 Q65,43 66,37" />
+            <circle cx="60" cy="20" r="3" fill="#e5c3b3" stroke="none" /><circle cx="26" cy="56" r="2" fill="#cfb997" stroke="none" /><circle cx="66" cy="37" r="2" fill="#cfb997" stroke="none" />
+        </svg>
+
+        <svg class="decoration dec-corner-br" viewBox="0 0 100 100" fill="none" stroke="#d8b2a1" stroke-width="1.5" stroke-linecap="round">
+            <path d="M20,90 Q35,50 60,20" /><path d="M42,58 Q30,52 26,56" /><path d="M51,41 Q65,43 66,37" />
+            <circle cx="60" cy="20" r="3" fill="#e5c3b3" stroke="none" /><circle cx="26" cy="56" r="2" fill="#cfb997" stroke="none" /><circle cx="66" cy="37" r="2" fill="#cfb997" stroke="none" />
+        </svg>
+
+        <svg class="decoration dec-corner-tr" viewBox="0 0 100 100" fill="none" stroke="#d8b2a1" stroke-width="1.2">
+            <path d="M25,75 Q35,45 55,25" /><path d="M40,50 Q30,42 28,46" />
+            <circle cx="55" cy="25" r="2" fill="#e5c3b3" stroke="none" />
+        </svg>
+
+        <svg class="decoration dec-corner-bl" viewBox="0 0 100 100" fill="none" stroke="#d8b2a1" stroke-width="1.2">
+            <path d="M25,75 Q35,45 55,25" /><path d="M40,50 Q30,42 28,46" />
+            <circle cx="55" cy="25" r="2" fill="#e5c3b3" stroke="none" />
+        </svg>
+
+        <svg class="decoration dec-side-left-mid" viewBox="0 0 40 60" fill="none" stroke="#d8b2a1" stroke-width="1.2">
+            <path d="M10,60 Q25,30 15,5" /><circle cx="15" cy="5" r="2.5" fill="#e5c3b3" stroke="none" />
+        </svg>
+
+        <svg class="decoration dec-side-right-mid" viewBox="0 0 40 60" fill="none" stroke="#d8b2a1" stroke-width="1.2">
+            <path d="M10,60 Q25,30 15,5" /><circle cx="15" cy="5" r="2.5" fill="#e5c3b3" stroke="none" />
+        </svg>
+
+        <svg class="decoration star-t1" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+        <svg class="decoration star-t2" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+        <svg class="decoration star-m1" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+        <svg class="decoration star-m2" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+        <svg class="decoration star-b1" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+        <svg class="decoration star-b2" viewBox="0 0 24 24"><path d="M12,2 L14.8,9.2 L22,12 L14.8,14.8 L12,22 L9.2,14.8 L2,12 L9.2,9.2 Z" /></svg>
+
+        <svg class="decoration heart-t1" viewBox="0 0 24 24"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z" /></svg>
+        <svg class="decoration heart-b1" viewBox="0 0 24 24"><path d="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 L12,21.35 Z" /></svg>
+
+        <h1>Six Months</h1>
+        
+        <div class="letter-content">
+            <span id="typed-text"></span><span class="cursor" id="cursor"></span>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // EDIT YOUR LOVE LETTER HERE
+        // ==========================================
+        // Write your personalized lines below. 
+        // Simply use an empty string "" to create a clean empty line (a paragraph break).
+        
+        const letterLines = [
+            "My Vaishnavii,",
+            "",
+            "6 Months with you... i love it , but do you know what more amazing ? i wish there was something stronger than saying i love you , because i love you more than i love you ",
+            "",
+            "see dekho likhna sbko aata hai mere jaise hazarooo laakhoo boyfrnd honge jo likhte honge and i dont want ki mai har letter ya anytime when am sharing my feeling js say the same thing like , i will take care of you , i will always help you ya anything bcz its obviouvs that i love you i love you so much , its my duty to take care of you no matter what ",
+            "",
+            "First of all, js relax yoou might be studying right now or doing something else , i js want you be relaxed... are you now ????? all i want is to make to feel peaceful by my words, time is changing n??? likee vvvv fasttt?? and am still learning that what more i can do to make you feel more loved    ",
+            "i fell in love with you and am still falling harder and harder and deeper and deeper , the more i think about you the more i love you , no matter how much i overthink small things but at the end its js me regretting that how can i use such words ???? i may be rude i may be wrong but for you i am someone who will always take care of you no matter how much i overthink so i want one thing from you ??? will you give mee?? js think like 'amogh will for sure understand where he is wrong ' and one thing more i will never be mean towards ur feeling never  !",
+            "Thank you for the best six months. I cannot wait for all the beautiful days ahead of us.",
+            "",
+            "With all my love,",
+            "Yours."
+        ];
+
+
+        // ==========================================
+        // TYPING ANIMATION LOGIC (Safe to leave as-is)
+        // ==========================================
+        const typingSpeed = 45;      // Timing speed of characters typing (lower numbers = faster typing)
+        const lineBreakDelay = 650;  // Subtle pause at the end of a line/paragraph
+
+        let currentLine = 0;
+        let currentChar = 0;
+        const textElement = document.getElementById("typed-text");
+        const cursorElement = document.getElementById("cursor");
+
+        function typeWriter() {
+            if (currentLine < letterLines.length) {
+                // Typing character by character
+                if (currentChar < letterLines[currentLine].length) {
+                    textElement.innerHTML += letterLines[currentLine].charAt(currentChar);
+                    currentChar++;
+                    setTimeout(typeWriter, typingSpeed);
+                } 
+                // Line completed, transition to next line
+                else {
+                    textElement.innerHTML += "<br>"; 
+                    currentLine++;
+                    currentChar = 0;
+                    setTimeout(typeWriter, lineBreakDelay);
+                }
+            } else {
+                // Smoothly calm down cursor blinking speed once letter is fully typed out
+                cursorElement.style.animationDuration = "1.8s";
+            }
+        }
+
+        // Deliberate 1.5-second pause upon original page load to give a dramatic, clean start
+        setTimeout(typeWriter, 1500);
+    </script>
+</body>
+</html>
